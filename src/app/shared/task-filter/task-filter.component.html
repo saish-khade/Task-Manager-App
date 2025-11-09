@@ -1,0 +1,108 @@
+<div class="filter-container">
+  <div class="filter-header">
+    <h3>Filter & Sort Tasks</h3>
+    <button
+      *ngIf="hasActiveFilters()"
+      class="btn-clear"
+      (click)="onClearFilter()"
+      title="Clear all filters"
+    >
+      Clear Filters
+    </button>
+  </div>
+
+  <div class="filter-section">
+    <div class="filter-group">
+      <label for="search">Search</label>
+      <input
+        id="search"
+        type="text"
+        class="form-control"
+        placeholder="Search by title or description..."
+        [value]="searchQuery"
+        (input)="onSearchChange($event)"
+      />
+    </div>
+
+    <div class="filter-row">
+      <div class="filter-group">
+        <label for="status">Status</label>
+        <select
+          id="status"
+          class="form-control"
+          [value]="selectedStatus"
+          (change)="onStatusChange($event)"
+        >
+          <option value="">All Statuses</option>
+          <option *ngFor="let status of statuses" [value]="status">
+            {{ status }}
+          </option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="priority">Priority</label>
+        <select
+          id="priority"
+          class="form-control"
+          [value]="selectedPriority"
+          (change)="onPriorityChange($event)"
+        >
+          <option value="">All Priorities</option>
+          <option *ngFor="let priority of priorities" [value]="priority">
+            {{ priority }}
+          </option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="project">Project</label>
+        <select
+          id="project"
+          class="form-control"
+          [(ngModel)]="selectedProjectId"
+          (ngModelChange)="onProjectChangeModel($event)"
+        >
+          <option value="">All Projects</option>
+          <option *ngFor="let project of projects" [value]="project.id">
+            {{ project.name }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <div class="sort-section">
+      <h4>Sort By</h4>
+      <div class="filter-row">
+        <div class="filter-group">
+          <label for="sortBy">Sort Field</label>
+          <select
+            id="sortBy"
+            class="form-control"
+            [value]="sortConfig.sortBy"
+            (change)="onSortByChange($event)"
+          >
+            <option value="createdAt">Created Date</option>
+            <option value="dueDate">Due Date</option>
+            <option value="priority">Priority</option>
+            <option value="status">Status</option>
+            <option value="title">Title</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="sortOrder">Sort Order</label>
+          <select
+            id="sortOrder"
+            class="form-control"
+            [value]="sortConfig.sortOrder"
+            (change)="onSortOrderChange($event)"
+          >
+            <option value="asc">Ascending</option>
+            <option value="desc">Descending</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,147 @@
+<div class="modal-overlay">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>{{ isEditMode ? "Edit Task" : "Create New Task" }}</h2>
+      <button class="btn-close" (click)="onCancel()" title="Close">
+        &times;
+      </button>
+    </div>
+
+    <form [formGroup]="taskForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="title">Title *</label>
+        <input
+          id="title"
+          type="text"
+          formControlName="title"
+          class="form-control"
+          placeholder="Enter task title"
+        />
+        <div
+          class="error-message"
+          *ngIf="
+            taskForm.get('title')?.invalid && taskForm.get('title')?.touched
+          "
+        >
+          <span *ngIf="taskForm.get('title')?.errors?.['required']"
+            >Title is required</span
+          >
+          <span *ngIf="taskForm.get('title')?.errors?.['minlength']"
+            >Title must be at least 3 characters</span
+          >
+          <span *ngIf="taskForm.get('title')?.errors?.['maxlength']"
+            >Title cannot exceed 100 characters</span
+          >
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description *</label>
+        <textarea
+          id="description"
+          formControlName="description"
+          class="form-control"
+          rows="4"
+          placeholder="Enter task description"
+        ></textarea>
+        <div
+          class="error-message"
+          *ngIf="
+            taskForm.get('description')?.invalid &&
+            taskForm.get('description')?.touched
+          "
+        >
+          <span *ngIf="taskForm.get('description')?.errors?.['required']"
+            >Description is required</span
+          >
+          <span *ngIf="taskForm.get('description')?.errors?.['minlength']"
+            >Description must be at least 10 characters</span
+          >
+          <span *ngIf="taskForm.get('description')?.errors?.['maxlength']"
+            >Description cannot exceed 500 characters</span
+          >
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="dueDate">Due Date *</label>
+          <input
+            id="dueDate"
+            type="date"
+            formControlName="dueDate"
+            class="form-control"
+          />
+          <div
+            class="error-message"
+            *ngIf="
+              taskForm.get('dueDate')?.invalid &&
+              taskForm.get('dueDate')?.touched
+            "
+          >
+            <span *ngIf="taskForm.get('dueDate')?.errors?.['required']"
+              >Due date is required</span
+            >
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="priority">Priority *</label>
+          <select id="priority" formControlName="priority" class="form-control">
+            <option *ngFor="let priority of priorities" [value]="priority">
+              {{ priority }}
+            </option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group" *ngIf="isEditMode">
+          <label for="status">Status *</label>
+          <select id="status" formControlName="status" class="form-control">
+            <option *ngFor="let status of statuses" [value]="status">
+              {{ status }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group" [class.full-width]="!isEditMode">
+          <label for="projectId">Project *</label>
+          <select
+            id="projectId"
+            formControlName="projectId"
+            class="form-control"
+          >
+            <option *ngFor="let project of projects" [value]="project.id">
+              {{ project.name }}
+            </option>
+          </select>
+          <div
+            class="error-message"
+            *ngIf="
+              taskForm.get('projectId')?.invalid &&
+              taskForm.get('projectId')?.touched
+            "
+          >
+            <span *ngIf="taskForm.get('projectId')?.errors?.['required']"
+              >Project is required</span
+            >
+          </div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn btn-secondary" (click)="onCancel()">
+          Cancel
+        </button>
+        <button
+          type="submit"
+          class="btn btn-primary"
+          [disabled]="taskForm.invalid"
+        >
+          {{ isEditMode ? "Update Task" : "Create Task" }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

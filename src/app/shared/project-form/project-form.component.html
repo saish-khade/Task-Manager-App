@@ -1,0 +1,80 @@
+<div class="modal-overlay">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>{{ isEditMode ? "Edit Project" : "Create New Project" }}</h2>
+      <button class="btn-close" (click)="onCancel()" title="Close">
+        &times;
+      </button>
+    </div>
+
+    <form [formGroup]="projectForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="name">Project Name *</label>
+        <input
+          id="name"
+          type="text"
+          formControlName="name"
+          class="form-control"
+          placeholder="Enter project name"
+        />
+        <div
+          class="error-message"
+          *ngIf="
+            projectForm.get('name')?.invalid && projectForm.get('name')?.touched
+          "
+        >
+          <span *ngIf="projectForm.get('name')?.errors?.['required']"
+            >Project name is required</span
+          >
+          <span *ngIf="projectForm.get('name')?.errors?.['minlength']"
+            >Name must be at least 3 characters</span
+          >
+          <span *ngIf="projectForm.get('name')?.errors?.['maxlength']"
+            >Name cannot exceed 50 characters</span
+          >
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description *</label>
+        <textarea
+          id="description"
+          formControlName="description"
+          class="form-control"
+          rows="4"
+          placeholder="Enter project description"
+        ></textarea>
+        <div
+          class="error-message"
+          *ngIf="
+            projectForm.get('description')?.invalid &&
+            projectForm.get('description')?.touched
+          "
+        >
+          <span *ngIf="projectForm.get('description')?.errors?.['required']"
+            >Description is required</span
+          >
+          <span *ngIf="projectForm.get('description')?.errors?.['minlength']"
+            >Description must be at least 10 characters</span
+          >
+          <span *ngIf="projectForm.get('description')?.errors?.['maxlength']"
+            >Description cannot exceed 200 characters</span
+          >
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn btn-secondary" (click)="onCancel()">
+          Cancel
+        </button>
+        <button
+          type="submit"
+          class="btn btn-primary"
+          [disabled]="projectForm.invalid"
+        >
+          {{ isEditMode ? "Update Project" : "Create Project" }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

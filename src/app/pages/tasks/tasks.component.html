@@ -1,0 +1,60 @@
+<div class="tasks-container">
+  <div class="tasks-header">
+    <div class="header-content">
+      <h1>Task Management</h1>
+      <p class="subtitle">Create and manage your tasks</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-secondary" (click)="toggleFilter()">Filter</button>
+      <button class="btn btn-primary" (click)="onCreateTask()">
+        <span class="icon">+</span>
+        Create Task
+      </button>
+    </div>
+  </div>
+
+  <app-task-filter
+    [hidden]="!showFilter"
+    [filter]="(filter$ | async) || {}"
+    [sortConfig]="(sortConfig$ | async)!"
+    [projects]="(projects$ | async) || []"
+    (filterChange)="onFilterChange($event)"
+    (sortChange)="onSortChange($event)"
+    (clearFilter)="onClearFilter()"
+  ></app-task-filter>
+
+  <div class="tasks-content">
+    <div *ngIf="loading$ | async" class="loading-container">
+      <div class="spinner"></div>
+      <p>Loading tasks...</p>
+    </div>
+
+    <div *ngIf="!(loading$ | async)" class="tasks-list">
+      <div *ngIf="(tasks$ | async)?.length === 0" class="empty-state">
+        <div class="empty-icon">No Tasks</div>
+        <h3>No Tasks Found</h3>
+        <p>Create your first task or adjust your filters</p>
+        <button class="btn btn-primary" (click)="onCreateTask()">
+          Create Your First Task
+        </button>
+      </div>
+
+      <app-task-card
+        *ngFor="let task of tasks$ | async"
+        [task]="task"
+        (edit)="onEditTask($event)"
+        (delete)="onDeleteTask($event)"
+        (statusChange)="onStatusChange($event)"
+      ></app-task-card>
+    </div>
+  </div>
+</div>
+
+<app-task-form
+  *ngIf="showTaskForm"
+  [task]="editingTask"
+  [projects]="(projects$ | async)!"
+  [selectedProjectId]="selectedProjectId"
+  (save)="onSaveTask($event)"
+  (cancel)="onCancelTaskForm()"
+></app-task-form>

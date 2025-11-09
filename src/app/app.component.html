@@ -1,0 +1,16 @@
+<div class="app-container">
+  <nav class="navbar">
+    <div class="navbar-brand"><h1 class="app-title">Task Manager</h1></div>
+    <div class="navbar-menu">
+      <a routerLink="/dashboard" routerLinkActive="active" class="nav-link"
+        ><span>Dashboard</span></a
+      ><a routerLink="/tasks" routerLinkActive="active" class="nav-link"
+        ><span>Tasks</span></a
+      >
+    </div>
+  </nav>
+  <main class="main-content"><router-outlet></router-outlet></main>
+  <footer class="footer">
+    <p>2025 Task Manager App. Built with Angular and NgRx.</p>
+  </footer>
+</div>

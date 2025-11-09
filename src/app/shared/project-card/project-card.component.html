@@ -1,0 +1,52 @@
+<div class="project-card" (click)="onSelect()">
+  <div class="project-header">
+    <h3 class="project-name">{{ summary.project.name }}</h3>
+    <div class="project-actions">
+      <button class="btn-icon" (click)="onEdit($event)" title="Edit project">
+        <span class="icon-edit">Edit</span>
+      </button>
+      <button
+        class="btn-icon"
+        (click)="onDelete($event)"
+        title="Delete project"
+      >
+        <span class="icon-delete">Delete</span>
+      </button>
+    </div>
+  </div>
+
+  <p class="project-description">{{ summary.project.description }}</p>
+
+  <div class="task-summary">
+    <div class="summary-item">
+      <span class="summary-label">Total Tasks:</span>
+      <span class="summary-value">{{ summary.taskCounts.total }}</span>
+    </div>
+
+    <div class="task-stats">
+      <div class="stat-item not-started">
+        <span class="stat-dot"></span>
+        <span class="stat-label">Not Started</span>
+        <span class="stat-value">{{ summary.taskCounts.notStarted }}</span>
+      </div>
+      <div class="stat-item in-progress">
+        <span class="stat-dot"></span>
+        <span class="stat-label">In Progress</span>
+        <span class="stat-value">{{ summary.taskCounts.inProgress }}</span>
+      </div>
+      <div class="stat-item completed">
+        <span class="stat-dot"></span>
+        <span class="stat-label">Completed</span>
+        <span class="stat-value">{{ summary.taskCounts.completed }}</span>
+      </div>
+    </div>
+
+    <div class="progress-bar">
+      <div
+        class="progress-fill"
+        [style.width.%]="getCompletionPercentage()"
+      ></div>
+    </div>
+    <div class="progress-text">{{ getCompletionPercentage() }}% Complete</div>
+  </div>
+</div>
